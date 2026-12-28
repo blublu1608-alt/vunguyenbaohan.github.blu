@@ -1,92 +1,293 @@
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrustFlow — Social Commerce Verification</title>
+<title>TrustLedger — Xác thực giao dịch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#142b4a;--blue:#2864dc;--blue2:#eaf1ff;--ink:#1d2939;--muted:#667085;--line:#e7ebf1;--bg:#f5f7fb;--white:#fff;--green:#168653;--greenbg:#e9f7f0;--amber:#a76508;--amberbg:#fff4df;--red:#c03939;--redbg:#ffeded;--shadow:0 8px 24px rgba(20,43,74,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy);font-size:19px}.logo{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}.top-actions{display:flex;align-items:center;gap:14px}.role-select{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:9px;color:var(--ink)}.avatar{width:34px;height:34px;border-radius:50%;background:#dce8ff;color:var(--blue);display:grid;place-items:center;font-weight:800}.layout{display:flex;max-width:1600px;margin:auto}.sidebar{width:245px;flex-shrink:0;padding:24px 15px;background:#fff;border-right:1px solid var(--line);min-height:calc(100vh - 68px)}.side-label{font-size:10px;letter-spacing:1.2px;color:#98a2b3;font-weight:800;margin:18px 12px 9px}.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#526174;text-decoration:none;margin:3px 0;font-weight:600;cursor:pointer}.nav:hover,.nav.active{background:var(--blue2);color:var(--blue)}.nav .ico{width:19px;text-align:center;font-size:16px}.main{flex:1;min-width:0;padding:28px 32px 50px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.page-head h1{font-size:25px;margin:0;color:var(--navy);letter-spacing:-.5px}.subtitle{color:var(--muted);margin-top:5px}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;background:var(--blue);color:#fff;box-shadow:0 3px 8px rgba(40,100,220,.15)}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.small{padding:7px 10px;font-size:12px}.btn.ghost{background:transparent;color:var(--blue);box-shadow:none;padding:6px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:32px;height:32px;border-radius:9px;background:var(--blue2);display:grid;place-items:center;color:var(--blue)}.stat-value{font-size:27px;font-weight:800;color:var(--navy);margin-top:12px}.stat-note{font-size:11px;color:var(--muted);margin-top:2px}.two-col{grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr)}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title h2{font-size:15px;margin:0;color:var(--navy)}.section-title span{font-size:12px;color:var(--muted)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:600px}th{text-align:left;color:#7b8797;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #f0f2f6;font-size:12px}tr:last-child td{border-bottom:0}.id{font-weight:750;color:var(--blue)}.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:30px;font-size:10px;font-weight:800;white-space:nowrap}.verified{background:var(--greenbg);color:var(--green)}.pending{background:var(--amberbg);color:var(--amber)}.flagged{background:var(--redbg);color:var(--red)}.neutral{background:#eef1f5;color:#586579}.muted{color:var(--muted)}.list{display:grid;gap:12px}.list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:11px;border-bottom:1px solid #f0f2f6}.list-row:last-child{border:0;padding:0}.list-row strong{display:block;font-size:12px}.list-row small{color:var(--muted);font-size:11px}.progress{height:7px;background:#edf0f5;border-radius:10px;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:var(--blue);border-radius:10px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#475467}.field input,.field select,.field textarea,.search{width:100%;padding:10px 11px;border:1px solid #dce2eb;border-radius:8px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #eaf1ff}.field textarea{min-height:85px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.span2{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);margin-top:3px}.notice{padding:12px 14px;border-radius:9px;background:#f0f5ff;color:#385a9b;font-size:12px;margin-bottom:16px}.notice.warn{background:var(--amberbg);color:var(--amber)}.notice.good{background:var(--greenbg);color:var(--green)}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.record{border:1px solid var(--line);border-radius:11px;padding:15px}.record h3{margin:0 0 12px;font-size:13px}.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0f2f6;font-size:12px}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.match{color:var(--green);font-weight:800}.mismatch{color:var(--red);font-weight:800}.timeline{display:grid;gap:0;margin:12px 0}.step{display:flex;gap:12px;min-height:54px}.dot{width:22px;height:22px;border-radius:50%;background:var(--greenbg);color:var(--green);display:grid;place-items:center;font-size:11px;flex-shrink:0;z-index:1}.step:not(:last-child) .dot:after{content:"";position:absolute;width:2px;height:32px;background:#dceee4;transform:translateY(27px)}.step strong{font-size:12px}.step small{display:block;color:var(--muted);font-size:11px}.review-card{border:1px solid var(--line);border-radius:11px;padding:15px;margin-bottom:10px}.stars{color:#e5a000;letter-spacing:2px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px}.tab{border:0;background:transparent;padding:10px 13px;color:var(--muted);font-weight:700;border-bottom:2px solid transparent}.tab.active{color:var(--blue);border-color:var(--blue)}.hidden{display:none!important}.footer-note{font-size:11px;color:var(--muted);margin-top:20px}.mobile-menu{display:none}
-@media(max-width:1000px){.sidebar{width:205px}.main{padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
-@media(max-width:700px){.topbar{padding:0 14px}.sidebar{display:none}.main{padding:19px 14px}.page-head{flex-direction:column}.stats{grid-template-columns:1fr 1fr}.compare-grid,.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.role-select{max-width:150px}.brand{font-size:16px}}
+:root{--navy:#101a2d;--blue:#4f46e5;--green:#059669}
+*{box-sizing:border-box}body{font-family:Inter, sans-serif;background:#f4f7fb;color:#172033}
+.auth-shell{min-height:100vh;background:radial-gradient(circle at 12% 5%,#263b60 0,transparent 35%),linear-gradient(135deg,#0e1729,#15233b)}
+.auth-card{background:#fff;border:1px solid #e5eaf2;box-shadow:0 24px 80px #02081755}
+.field{width:100%;border:1px solid #dbe2ec;border-radius:12px;padding:12px 14px;font-size:14px;outline:none;background:white}
+.field:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f122}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;border-radius:11px;font-size:13px;font-weight:600;text-align:left;color:#64748b}
+.nav-btn.active{background:#eef2ff;color:#4338ca}.buyer .nav-btn.active{background:#ecfdf5;color:#047857}
+.panel{background:white;border:1px solid #e6ebf2;border-radius:17px;box-shadow:0 2px 8px #0f172a08}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700}
+.status-Verified{background:#dcfce7;color:#166534}.status-Pending{background:#fef3c7;color:#92400e}.status-Flagged{background:#fee2e2;color:#991b1b}.status-Delivered{background:#dbeafe;color:#1d4ed8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 14px;font-size:13px;font-weight:700;transition:.15s}
+.btn-primary{background:#4f46e5;color:white}.btn-primary:hover{background:#4338ca}.btn-green{background:#059669;color:white}.btn-light{background:#f1f5f9;color:#334155}.btn:disabled{opacity:.45;cursor:not-allowed}
+.muted{color:#718096}.hidden{display:none!important}
+@media(max-width:800px){.workspace{display:block!important}.sidebar{width:100%!important}.main-content{padding:18px!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
-  <div class="brand"><div class="logo">T</div> TrustFlow <span style="font-size:10px;color:#98a2b3;font-weight:600">BETA</span></div>
-  <div class="top-actions">
-    <span class="muted" style="font-size:12px">Workspace</span>
-    <select id="roleSelect" class="role-select" aria-label="Chọn vai trò">
-      <option value="seller">Seller</option><option value="intermediary">Intermediary</option><option value="buyer">Buyer</option>
-    </select>
-    <div class="avatar" id="avatar">S</div>
-  </div>
-</header>
-<div class="layout">
-<aside class="sidebar">
-  <div class="side-label">WORKSPACE</div>
-  <nav id="navigation"></nav>
-  <div class="side-label">ACCOUNT</div>
-  <a class="nav" onclick="toast('Trang cài đặt đang ở chế độ demo')"><span class="ico">⚙</span> Settings</a>
-  <a class="nav" onclick="toast('Bạn đang sử dụng prototype TrustFlow')"><span class="ico">ⓘ</span> Help & support</a>
-  <div class="notice" style="margin:22px 5px 0;font-size:11px"><strong>Prototype mode</strong><br>Dữ liệu minh họa, chưa kết nối máy chủ hoặc hãng vận chuyển thật.</div>
-</aside>
-<main class="main" id="main"></main>
-</div>
-</div>
-<div id="toast" style="position:fixed;bottom:22px;right:22px;background:#142b4a;color:white;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:50;font-size:13px"></div>
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 text-white px-4 py-3 text-sm shadow-xl"></div>
+<div id="root"></div>
 <script>
-const orders=[
- {id:"ORD-2026-001",product:"Basic T-shirt",category:"Fashion",date:"20/12/2026",tracking:"VN123456",sellerStatus:"Delivered",carrierStatus:"Delivered",shipDate:"20/12/2026",status:"Verified",amount:"320.000 ₫"},
- {id:"ORD-2026-002",product:"Canvas Tote Bag",category:"Accessories",date:"21/12/2026",tracking:"VN223456",sellerStatus:"Delivered",carrierStatus:"In transit",shipDate:"21/12/2026",status:"Flagged",amount:"180.000 ₫"},
- {id:"ORD-2026-003",product:"Running Shoes",category:"Footwear",date:"22/12/2026",tracking:"VN323456",sellerStatus:"Shipped",carrierStatus:"Shipped",shipDate:"22/12/2026",status:"Pending",amount:"850.000 ₫"},
- {id:"ORD-2026-004",product:"Denim Jacket",category:"Fashion",date:"23/12/2026",tracking:"VN423456",sellerStatus:"Delivered",carrierStatus:"Delivered",shipDate:"23/12/2026",status:"Verified",amount:"590.000 ₫"}
-];
-let role="seller",page="overview",selectedOrder=orders[1],display="B";
-const menus={
- seller:[["overview","▦","Overview"],["orders","▤","My orders"],["create","＋","Create order"],["verification","✓","Verification status"]],
- intermediary:[["overview","▦","Overview"],["queue","☷","Verification queue"],["compare","⇄","Data comparison"],["anomalies","⚑","Anomaly detection"],["logs","◷","Audit logs"]],
- buyer:[["overview","▦","Overview"],["track","⌖","Track order"],["reviews","★","Verified reviews"],["privacy","♧","Privacy settings"]]
-};
-function badge(s){let c=s==="Verified"?"verified":s==="Flagged"?"flagged":s==="Pending"||s==="Verifying"?"pending":"neutral";return `<span class="badge ${c}">${s}</span>`}
-function header(title,sub,action=""){return `<div class="page-head"><div><div class="eyebrow">${role.toUpperCase()} WORKSPACE / TRUSTFLOW</div><h1>${title}</h1><div class="subtitle">${sub}</div></div>${action}</div>`}
-function stats(items){return `<div class="grid stats">${items.map(x=>`<div class="card"><div class="stat-top"><span>${x[0]}</span><span class="stat-icon">${x[1]}</span></div><div class="stat-value">${x[2]}</div><div class="stat-note">${x[3]}</div></div>`).join("")}</div>`}
-function table(rows=orders){return `<div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Product</th><th>Order date</th><th>Tracking ID</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(o=>`<tr><td class="id">${o.id}</td><td>${o.product}</td><td>${o.date}</td><td>${o.tracking}</td><td>${badge(o.status)}</td><td><button class="btn secondary small" onclick="openOrder('${o.id}')">Details</button></td></tr>`).join("")}</tbody></table></div>`}
-function overview(){
- if(role==="seller")return header("Seller overview","Theo dõi hiệu quả đơn hàng và trạng thái xác minh.",`<button class="btn" onclick="go('create')">＋ Create order</button>`)+stats([["Total orders","▤","24","Tổng đơn hàng"],["Verified orders","✓","18","75% tổng đơn"],["Pending orders","◷","4","Đang chờ xử lý"],["Flagged orders","⚑","2","Cần kiểm tra"]])+`<div class="grid two-col"><section class="card"><div class="section-title"><h2>Recent orders</h2><button class="btn ghost" onclick="go('orders')">View all →</button></div>${table(orders.slice(0,3))}</section><section class="card"><div class="section-title"><h2>Verification summary</h2><span>Demo data</span></div><div class="list"><div><div class="list-row"><strong>Verified</strong><b>75%</b></div><div class="progress"><span style="width:75%"></span></div></div><div><div class="list-row"><strong>Pending</strong><b>17%</b></div><div class="progress"><span style="width:17%;background:#d99a31"></span></div></div><div><div class="list-row"><strong>Flagged</strong><b>8%</b></div><div class="progress"><span style="width:8%;background:#d34c4c"></span></div></div></div></section></div>`;
- if(role==="intermediary")return header("Verification overview","Giám sát hồ sơ, kết quả đối chiếu và cảnh báo bất thường.")+stats([["Total records","▤","40","Đơn mô phỏng"],["Verified","✓","20","Đã xác minh"],["Pending","◷","8","Chờ đối chiếu"],["Flagged","⚑","12","Cần xem xét"]])+`<div class="grid two-col"><section class="card"><div class="section-title"><h2>Latest verification cases</h2><button class="btn ghost" onclick="go('queue')">Open queue →</button></div>${table(orders)}</section><section class="card"><div class="section-title"><h2>System checks</h2></div><div class="list">${["Order ID consistency","Tracking ID match","Shipment status","Timestamp validation","Access control"].map((x,i)=>`<div class="list-row"><strong>${x}</strong>${i===2?badge("Flagged"):badge("Verified")}</div>`).join("")}</div></section></div>`;
- return header("Welcome back","Quản lý đơn hàng và xem các đánh giá có giao dịch xác minh.")+stats([["My orders","▤","4","Đơn hàng đã liên kết"],["In delivery","↗","1","Đang vận chuyển"],["Verified purchases","✓","2","Giao dịch xác minh"],["My reviews","★","1","Đánh giá đã gửi"]])+`<div class="grid two-col"><section class="card"><div class="section-title"><h2>My recent orders</h2><button class="btn ghost" onclick="go('track')">Track order →</button></div>${table(orders.slice(0,3))}</section><section class="card"><div class="section-title"><h2>TrustFlow protection</h2></div><div class="notice good">✓ Thông tin cá nhân của bạn được giới hạn theo quyền truy cập.</div><p class="muted">Bạn chỉ nhìn thấy các trường dữ liệu được phép công khai. Địa chỉ và thông tin liên hệ không xuất hiện trong đánh giá công khai.</p><button class="btn secondary" onclick="go('privacy')">Privacy settings</button></section></div>`;
+const KEY='trustledger_v2';
+const state={users:[],orders:[],current:null,authMode:'login',resetEmail:'',registerRole:'buyer',tab:'overview',selectedOrder:null,display:'C'};
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY)||'{}');
+    state.users=d.users||[]; state.orders=d.orders||[];
+  }catch(e){state.users=[];state.orders=[];}
+  // Du lieu mau chi phuc vu demo giao dien; khong phai tai khoan nguoi dung that.
+  const demoUsers=[
+    {id:'demo-seller-01',name:'Nguyễn Hoàng Nam',email:'seller@trustledger.demo',password:'Seller@2026',role:'seller',shop:'UrbanStyle Store'},
+    {id:'demo-buyer-01',name:'Trần Minh Anh',email:'buyer@trustledger.demo',password:'Buyer@2026',role:'buyer',shop:''},
+    {id:'demo-buyer-02',name:'Lê Thu Hà',email:'buyer2@trustledger.demo',password:'Buyer@2026',role:'buyer',shop:''}
+  ];
+  demoUsers.forEach(u=>{if(!state.users.some(x=>x.email===u.email))state.users.push(u);});
+  const demoOrders=[
+    {id:'TL-260001',product:'Áo thun cotton basic',category:'Thời trang',buyerEmail:'buyer@trustledger.demo',sellerEmail:'seller@trustledger.demo',shopName:'UrbanStyle Store',amount:'450000',carrier:'GHN',tracking:'GHN-8839201',receipt:'receipt_TL260001.pdf',date:'20/12/2026',status:'Verified',carrierStatus:'Đã giao thành công',note:'Mã vận đơn, khối lượng và thông tin giao hàng khớp với dữ liệu vận chuyển độc lập.',review:'Sản phẩm đúng mô tả, đóng gói cẩn thận và giao hàng nhanh.'},
+    {id:'TL-260002',product:'Túi tote canvas',category:'Thời trang',buyerEmail:'buyer@trustledger.demo',sellerEmail:'seller@trustledger.demo',shopName:'UrbanStyle Store',amount:'220000',carrier:'GHTK',tracking:'GHTK-441029',receipt:'invoice_TL260002.png',date:'22/12/2026',status:'Pending',carrierStatus:'Đang trung chuyển',note:'Đã tiếp nhận thông tin. Hệ thống đang chờ xác nhận trạng thái giao hàng từ nguồn vận chuyển.',review:''},
+    {id:'TL-260003',product:'Giày sneaker trắng',category:'Thời trang',buyerEmail:'buyer@trustledger.demo',sellerEmail:'seller@trustledger.demo',shopName:'UrbanStyle Store',amount:'890000',carrier:'Viettel Post',tracking:'VTP-7731209',receipt:'receipt_TL260003.jpg',date:'23/12/2026',status:'Flagged',carrierStatus:'Thông tin không khớp',note:'Phát hiện chênh lệch khối lượng và địa điểm giao nhận giữa dữ liệu khai báo với bản ghi vận chuyển. Cần kiểm tra thủ công.',review:''},
+    {id:'TL-260004',product:'Áo khoác denim',category:'Thời trang',buyerEmail:'buyer2@trustledger.demo',sellerEmail:'seller@trustledger.demo',shopName:'UrbanStyle Store',amount:'760000',carrier:'GHN',tracking:'GHN-5518204',receipt:'receipt_TL260004.pdf',date:'24/12/2026',status:'Verified',carrierStatus:'Đã giao thành công',note:'Đối chiếu thành công. Giao dịch đủ điều kiện gắn nhãn xác minh.',review:'Chất liệu ổn, người bán phản hồi nhanh.'},
+    {id:'TL-260005',product:'Ví da mini',category:'Phụ kiện',buyerEmail:'buyer@trustledger.demo',sellerEmail:'seller@trustledger.demo',shopName:'UrbanStyle Store',amount:'350000',carrier:'VNPost',tracking:'VN-20491837',receipt:'receipt_TL260005.png',date:'25/12/2026',status:'Verified',carrierStatus:'Đã giao thành công',note:'Dữ liệu đơn hàng và thông tin vận chuyển đã khớp.',review:''},
+    {id:'TL-260006',product:'Mũ lưỡi trai',category:'Phụ kiện',buyerEmail:'buyer2@trustledger.demo',sellerEmail:'seller@trustledger.demo',shopName:'UrbanStyle Store',amount:'180000',carrier:'GHTK',tracking:'GHTK-882010',receipt:'receipt_TL260006.pdf',date:'26/12/2026',status:'Pending',carrierStatus:'Đã lấy hàng',note:'Đang chờ cập nhật trạng thái giao hàng cuối cùng.',review:''}
+  ];
+  demoOrders.forEach(o=>{
+    o.sellerData=o.sellerData||{amount:Number(o.amount).toLocaleString('vi-VN')+'đ',weight:'0.50 kg',dispatchTime:o.date+' 09:15',destination:'Quận 1, TP.HCM'};
+    o.carrierData=o.carrierData||{
+      codAmount:o.status==='Flagged'?'120.000đ':Number(o.amount).toLocaleString('vi-VN')+'đ',
+      weight:o.status==='Flagged'?'0.05 kg':'0.50 kg',
+      deliveryTime:o.status==='Verified'?'Đã giao thành công':'Đang cập nhật',
+      destination:o.status==='Flagged'?'Bình Tân, TP.HCM':'Quận 1, TP.HCM',
+      status:o.carrierStatus|| (o.status==='Verified'?'Delivered':o.status==='Flagged'?'Mismatch':'In Transit')
+    };
+    o.hash=o.hash||('0x'+o.id.replace(/[^0-9]/g,'').padEnd(4,'0')+'...a91f');
+    o.riskScore=o.status==='Flagged'?92:0;
+    o.anomalyType=o.status==='Flagged'?'Tracking & Weight Mismatch':'';
+    if(!state.orders.some(x=>x.id===o.id))state.orders.push(o);
+  });
+  state.auditLogs=state.auditLogs||[];
+  if(!state.auditLogs.length) state.auditLogs=[
+    {id:'LOG-8821',time:'26/12 16:42',actor:'Auto-Verifier Engine',action:'FLAGGED_ANOMALY',target:'TL-260003',detail:'Sai lệch khối lượng và địa điểm giao nhận',sig:'sig_991a8f'},
+    {id:'LOG-8820',time:'25/12 14:25',actor:'Carrier Data Simulator',action:'DELIVERY_CONFIRMED',target:'TL-260001',detail:'Dữ liệu giao hàng khớp với bản ghi người bán',sig:'sig_441c02'},
+    {id:'LOG-8819',time:'24/12 11:10',actor:'Seller Portal',action:'ORDER_SUBMITTED',target:'TL-260002',detail:'Đơn hàng được gửi vào hàng chờ xác minh',sig:'sig_109f3e'}
+  ];
+  save();
 }
-function createPage(){return header("Create new order","Nhập thông tin giao dịch và tải bằng chứng để gửi xác minh.")+`<div class="notice">Thông tin có dấu * là bắt buộc. Không nhập địa chỉ hoặc số điện thoại người mua vào phần thông tin công khai.</div><section class="card"><form id="orderForm"><div class="section-title"><h2>Order information</h2><span>Step 1 of 2</span></div><div class="form-grid"><div class="field"><label>Order ID *</label><input name="id" required placeholder="VD: ORD-2026-005"></div><div class="field"><label>Order date *</label><input name="date" type="date" required></div><div class="field"><label>Product name *</label><input name="product" required placeholder="Tên sản phẩm"></div><div class="field"><label>Product category *</label><select name="category"><option>Fashion</option><option>Accessories</option><option>Footwear</option><option>Electronics</option><option>Other</option></select></div><div class="field"><label>Transaction amount (private)</label><input name="amount" placeholder="VD: 320000"></div><div class="field"><label>Buyer reference *</label><input name="buyer" required placeholder="Mã người mua nội bộ"></div></div><hr style="border:0;border-top:1px solid var(--line);margin:8px 0 18px"><div class="section-title"><h2>Shipment information</h2><span>Step 2 of 2</span></div><div class="form-grid"><div class="field"><label>Tracking ID *</label><input name="tracking" required placeholder="Mã vận đơn"></div><div class="field"><label>Shipping provider</label><select><option>Demo Carrier</option><option>Other simulated provider</option></select></div><div class="field"><label>Shipment date</label><input type="date"></div><div class="field"><label>Seller-declared status</label><select name="status"><option>Pending</option><option>Shipped</option><option>In transit</option><option>Delivered</option></select></div><div class="field span2"><label>Receipt / transaction evidence</label><input type="file" accept=".png,.jpg,.jpeg,.pdf"><div class="hint">Prototype: tệp chỉ được chọn trên trình duyệt, chưa tải lên máy chủ.</div></div></div><div style="display:flex;justify-content:flex-end;gap:9px"><button type="reset" class="btn secondary">Clear</button><button class="btn" type="submit">Submit for verification →</button></div></form></section>`}
-function ordersPage(){return header(role==="buyer"?"My orders":"Order management","Tìm kiếm, xem chi tiết và theo dõi các đơn hàng.")+`<div class="card"><div class="toolbar"><input id="searchOrders" class="search" style="max-width:300px" placeholder="Search order ID or product..." oninput="filterOrders()"><select id="filterStatus" class="role-select" onchange="filterOrders()"><option value="">All statuses</option><option>Verified</option><option>Pending</option><option>Flagged</option></select></div><div id="ordersTable">${table()}</div></div>`}
-function comparePage(){let o=selectedOrder||orders[1];return header("Transaction comparison","Đối chiếu dữ liệu do Seller khai báo với Carrier Records mô phỏng.",`<button class="btn secondary" onclick="go('queue')">← Verification queue</button>`)+`<div class="notice warn">Demo mode: Carrier Records là dữ liệu mô phỏng độc lập, không phải dữ liệu truy xuất trực tiếp từ hãng vận chuyển.</div><div class="field" style="max-width:350px"><label>Select transaction</label><select onchange="selectedOrder=orders.find(x=>x.id===this.value);render()">${orders.map(x=>`<option value="${x.id}" ${x.id===o.id?'selected':''}>${x.id} — ${x.product}</option>`).join("")}</select></div><div class="compare-grid"><div class="record"><h3>▣ Seller Records <span class="muted">(Input)</span></h3>${kv("Order ID",o.id)}${kv("Tracking ID",o.tracking)}${kv("Declared status",o.sellerStatus)}${kv("Shipment date",o.shipDate)}${kv("Product",o.product)}</div><div class="record"><h3>⇄ Carrier Records <span class="muted">(Simulated)</span></h3>${kv("Order ID",o.id)}${kv("Tracking ID",o.tracking)}${kv("Carrier status",o.carrierStatus)}${kv("Shipment date",o.shipDate)}${kv("Provider","Demo Carrier")}</div></div><section class="card" style="margin-top:16px"><div class="section-title"><h2>Comparison result</h2>${badge(o.status)}</div>${kv("Order ID consistency","Matched")}${kv("Tracking ID consistency","Matched")}${kv("Shipment status",o.sellerStatus===o.carrierStatus?"Matched":"Mismatch detected")}${kv("Timestamp","Matched")}<div class="${o.status==='Flagged'?'notice warn':'notice good'}" style="margin-top:14px">${o.status==='Flagged'?'⚠ Seller khai báo Delivered nhưng Carrier Records ghi nhận In transit. Cần kiểm tra bổ sung.':'✓ Các trường dữ liệu mô phỏng khớp theo bộ quy tắc hiện tại.'}</div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn secondary" onclick="toast('Đã ghi nhận yêu cầu kiểm tra bổ sung (demo)')">Request review</button><button class="btn" onclick="markVerified('${o.id}')">Confirm result</button></div></section>`}
-function kv(k,v){return `<div class="kv"><span>${k}</span><strong>${v}</strong></div>`}
-function queuePage(){return header("Verification queue","Các giao dịch đang chờ xác minh hoặc cần xử lý.")+`<div class="card">${table(orders.filter(o=>o.status!=="Verified"))}</div>`}
-function anomaliesPage(){return header("Anomaly detection","Theo dõi các sai lệch được phát hiện trong quá trình đối chiếu.")+`<div class="card">${table(orders.filter(o=>o.status==="Flagged"))}<div class="notice warn" style="margin-top:15px">ORD-2026-002: Trạng thái giao hàng do Seller khai báo không khớp với Carrier Records mô phỏng.</div></div>`}
-function trackPage(){return header("Track an order","Tra cứu đơn hàng bằng mã đơn hàng đã được liên kết với tài khoản.")+`<section class="card"><div class="toolbar"><input id="trackInput" class="search" placeholder="Nhập mã đơn hàng, ví dụ ORD-2026-001"><button class="btn" onclick="trackOrder()">Track order</button></div><div id="trackResult"><p class="muted">Nhập mã đơn hàng để xem tiến trình.</p></div></section>`}
-function trackingResult(o){return `<div class="review-card"><div class="section-title"><div><strong>${o.id}</strong><div class="muted">${o.product} · ${o.category}</div></div>${badge(o.status)}</div><div class="timeline"><div class="step"><div class="dot">✓</div><div><strong>Order placed</strong><small>${o.date}</small></div></div><div class="step"><div class="dot">✓</div><div><strong>Shipment recorded</strong><small>${o.shipDate}</small></div></div><div class="step"><div class="dot">${o.sellerStatus==="Delivered"?"✓":"•"}</div><div><strong>${o.sellerStatus}</strong><small>Trạng thái theo dữ liệu hiện có</small></div></div><div class="step"><div class="dot">${o.status==="Verified"?"✓":"•"}</div><div><strong>${o.status==="Verified"?"Purchase verified":"Verification status: "+o.status}</strong><small>Trạng thái xác minh độc lập với trạng thái giao hàng</small></div></div></div><button class="btn" ${o.status!=="Verified"?"disabled":""} onclick="go('reviews')">Write a review</button></div>`}
-function reviewsPage(){return header("Verified reviews","Đánh giá được liên kết với giao dịch đủ điều kiện xác minh.")+`<div class="notice">Chọn Display A, B hoặc C để xem cách thông tin đánh giá được trình bày trong nghiên cứu.</div><div class="tabs">${["A","B","C"].map(x=>`<button class="tab ${display===x?'active':''}" onclick="display='${x}';render()">Display ${x}</button>`).join("")}</div><div class="review-card"><div class="section-title"><strong>Basic T-shirt</strong>${display!=="A"?'<span class="badge verified">✓ Verified Purchase</span>':''}</div><div class="stars">★★★★★</div><p>Sản phẩm đúng mô tả, chất lượng tốt và giao hàng đúng thời gian.</p><div class="muted" style="font-size:11px">Buyer · December 2026</div>${display==="C"?`<div class="notice" style="margin-top:12px;margin-bottom:0">Order month: December 2026<br>Category: Fashion<br>Delivery status: Delivered</div>`:""}</div><div class="review-card"><strong>Canvas Tote Bag</strong><div class="stars">★★★★☆</div><p>Thiết kế đẹp, phù hợp sử dụng hằng ngày.</p><div class="muted" style="font-size:11px">Buyer · December 2026</div>${display==="B"||display==="C"?'<span class="badge verified">✓ Verified Purchase</span>':''}${display==="C"?'<div class="notice" style="margin-top:10px">Order month: December 2026<br>Category: Accessories<br>Delivery status: Delivered</div>':""}</div>`}
-function privacyPage(){return header("Privacy & access settings","Kiểm soát trường dữ liệu được chia sẻ và hiển thị công khai.")+`<section class="card"><div class="section-title"><h2>Public information</h2><span class="badge verified">Protected by default</span></div>${["Order month","Product category","Delivery status","Verified purchase label"].map(x=>`<div class="list-row"><strong>${x}</strong><span class="badge verified">May be public</span></div>`).join("")}<div style="height:15px"></div><div class="section-title"><h2>Private information</h2></div>${["Buyer address","Buyer phone / contact","Negotiated price","Seller sales volume","Customer list","Original receipt"].map(x=>`<div class="list-row"><strong>${x}</strong><span class="badge neutral">Restricted</span></div>`).join("")}<div class="notice" style="margin-top:15px">Thông tin nhạy cảm không được hiển thị trong trang đánh giá công khai. Quyền truy cập thực tế cần được thực thi ở backend.</div></section>`}
-function logsPage(){return header("Audit logs","Lịch sử thao tác và xác minh trong prototype.")+`<div class="card">${["Seller submitted ORD-2026-001","System checked required fields","Intermediary compared carrier records","ORD-2026-001 marked Verified","ORD-2026-002 flagged for status mismatch"].map((x,i)=>`<div class="list-row"><div><strong>${x}</strong><small>28/12/2026 · ${["Seller","System","Intermediary","System","System"][i]}</small></div><span class="muted">Event ${String(i+1).padStart(3,"0")}</span></div>`).join("")}</div>`}
-function openOrder(id){selectedOrder=orders.find(x=>x.id===id);if(role==="intermediary")go("compare");else if(role==="buyer")go("track");else go("verification")}
-function markVerified(id){let o=orders.find(x=>x.id===id);if(o.status==="Flagged"){toast("Không thể xác minh tự động: cần xử lý cảnh báo trước.");return}o.status="Verified";toast("Đã cập nhật kết quả demo.");render()}
-function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2600)}
-function go(p){page=p;render()}
-function filterOrders(){let q=(document.getElementById("searchOrders")?.value||"").toLowerCase(),s=document.getElementById("filterStatus")?.value||"";let r=orders.filter(o=>(o.id.toLowerCase().includes(q)||o.product.toLowerCase().includes(q))&&(!s||o.status===s));document.getElementById("ordersTable").innerHTML=table(r)}
-function trackOrder(){let id=document.getElementById("trackInput").value.trim();let o=orders.find(x=>x.id.toLowerCase()===id.toLowerCase());document.getElementById("trackResult").innerHTML=o?trackingResult(o):'<div class="notice warn">Không tìm thấy đơn hàng hoặc bạn không có quyền truy cập đơn hàng này (demo).</div>'}
+function save(){localStorage.setItem(KEY,JSON.stringify({users:state.users,orders:state.orders}));}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2800);}
+function icon(name,cls='w-4 h-4'){return `<i data-lucide="${name}" class="${cls}"></i>`;}
+function passwordValid(p){return p.length>=8 && /[A-Z]/.test(p) && /[^A-Za-z0-9]/.test(p);}
+function showAuthError(msg){const el=document.getElementById('auth-error');if(el){el.textContent=msg;el.classList.remove('hidden');}}
+function switchAuth(mode){state.authMode=mode;render();}
+function renderAuth(){
+ const login=state.authMode==='login'; const forgot=state.authMode==='forgot'; const reset=state.authMode==='reset';
+ return `<main class="auth-shell min-h-screen flex items-center justify-center p-4 sm:p-8">
+  <div class="w-full max-w-5xl grid lg:grid-cols-2 gap-7 items-center">
+   <section class="text-white px-2 sm:px-6">
+    <div class="flex items-center gap-3 mb-9">
+     <div class="w-12 h-12 rounded-2xl bg-indigo-500 flex items-center justify-center shadow-lg">${icon('shield-check','w-7 h-7 text-white')}</div>
+     <div><div class="text-2xl font-extrabold tracking-tight">TrustLedger</div><div class="text-xs text-slate-300">Transaction & Review Verification</div></div>
+    </div>
+    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-400/10 text-emerald-200 px-3 py-1.5 text-xs font-semibold mb-5">${icon('lock','w-3.5 h-3.5')} Minh bạch giao dịch · Bảo mật dữ liệu</div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight max-w-xl">Niềm tin bắt đầu từ một giao dịch có thể xác minh.</h1>
+    <p class="text-slate-300 leading-7 mt-5 max-w-lg text-sm">TrustLedger kết nối dữ liệu đơn hàng với thông tin vận chuyển thông qua cơ chế đối chiếu độc lập, giúp người mua tham khảo đánh giá đáng tin cậy mà không làm lộ dữ liệu riêng tư.</p>
+    <div class="mt-8 border-l-2 border-indigo-400 pl-4 text-sm text-slate-300 leading-6 max-w-lg">“Mỗi đánh giá đáng tin cậy cần được gắn với một giao dịch có thật — không phải chỉ là một lời khẳng định.”</div>
+    <div class="mt-9 flex flex-wrap gap-3 text-xs text-slate-300">
+     <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-2">${icon('store','inline w-4 h-4 mr-1 text-indigo-300')} Không gian Người bán</span>
+     <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-2">${icon('shopping-bag','inline w-4 h-4 mr-1 text-emerald-300')} Không gian Người mua</span>
+    </div>
+   </section>
+   <section class="auth-card rounded-3xl p-6 sm:p-9 w-full max-w-lg lg:justify-self-end">
+    <div class="mb-6"><p class="text-xs font-bold uppercase tracking-widest text-indigo-600">${login?'Chào mừng quay trở lại':forgot?'Khôi phục tài khoản':reset?'Cài đặt mật khẩu mới':'Bắt đầu cùng TrustLedger'}</p><h2 class="text-2xl font-extrabold text-slate-900 mt-2">${login?'Đăng nhập':forgot?'Quên mật khẩu':reset?'Đặt lại mật khẩu':'Tạo tài khoản'}</h2><p class="text-sm text-slate-500 mt-1">${login?'Đăng nhập để truy cập đúng không gian làm việc của bạn.':forgot?'Nhập email đã đăng ký để tiếp tục đặt lại mật khẩu.':reset?'Tạo mật khẩu mới cho tài khoản '+esc(state.resetEmail):'Chọn vai trò để thiết lập trải nghiệm phù hợp.'}</p></div>
+    <div id="auth-error" class="hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs p-3"></div>
+    ${login?`
+     <form onsubmit="login(event)" class="space-y-4">
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Email</label><input id="login-email" class="field" type="email" required autocomplete="username" placeholder="name@example.com"></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu</label><input id="login-password" class="field" type="password" required minlength="8" autocomplete="current-password" placeholder="Nhập mật khẩu"></div>
+      <button class="btn btn-primary w-full py-3" type="submit">Đăng nhập ${icon('arrow-right')}</button>
+     </form>
+     <p class="text-right text-sm mt-3"><button type="button" onclick="switchAuth('forgot')" class="font-semibold text-indigo-600 hover:underline">Quên mật khẩu?</button></p>
+     <p class="text-center text-sm text-slate-500 mt-6">Chưa có tài khoản? <button onclick="switchAuth('register')" class="font-bold text-indigo-600">Đăng ký ngay</button></p>
+    `:forgot?`
+     <form onsubmit="beginPasswordReset(event)" class="space-y-4">
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Email tài khoản</label><input id="forgot-email" class="field" type="email" required autocomplete="email" placeholder="name@example.com"></div>
+      <button class="btn btn-primary w-full py-3" type="submit">Tiếp tục ${icon('arrow-right')}</button>
+      <p class="text-center text-sm"><button type="button" onclick="switchAuth('login')" class="font-semibold text-indigo-600">Quay lại đăng nhập</button></p>
+     </form>
+    `:reset?`
+     <form onsubmit="completePasswordReset(event)" class="space-y-4">
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu mới</label><input id="reset-password" class="field" type="password" required minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự"><p class="text-[11px] text-slate-500 mt-1.5">Ít nhất 8 ký tự, có chữ in hoa và ký tự đặc biệt.</p></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Xác nhận mật khẩu mới</label><input id="reset-confirm" class="field" type="password" required minlength="8" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới"></div>
+      <button class="btn btn-primary w-full py-3" type="submit">Lưu mật khẩu mới ${icon('check')}</button>
+      <p class="text-center text-sm"><button type="button" onclick="switchAuth('login')" class="font-semibold text-indigo-600">Hủy và quay lại đăng nhập</button></p>
+     </form>
+    `:`
+     <div class="grid grid-cols-2 gap-3 mb-5">
+      <button type="button" onclick="state.registerRole='buyer';render()" class="rounded-xl border p-3 text-left ${state.registerRole==='buyer'?'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-100':'border-slate-200'}"><div class="font-bold text-sm text-slate-800">${icon('shopping-bag','inline w-4 h-4 mr-1')} Người mua</div><p class="text-[11px] text-slate-500 mt-1">Theo dõi đơn, đánh giá</p></button>
+      <button type="button" onclick="state.registerRole='seller';render()" class="rounded-xl border p-3 text-left ${state.registerRole==='seller'?'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-100':'border-slate-200'}"><div class="font-bold text-sm text-slate-800">${icon('store','inline w-4 h-4 mr-1')} Người bán</div><p class="text-[11px] text-slate-500 mt-1">Quản lý và xác minh đơn</p></button>
+     </div>
+     <form onsubmit="register(event)" class="space-y-3.5">
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Họ và tên</label><input id="reg-name" class="field" required maxlength="80" placeholder="Nguyễn Văn An"></div>
+      ${state.registerRole==='seller'?`<div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tên cửa hàng</label><input id="reg-shop" class="field" required maxlength="100" placeholder="Tên cửa hàng của bạn"></div>`:''}
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Email</label><input id="reg-email" class="field" type="email" required autocomplete="email" placeholder="name@example.com"></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu</label><input id="reg-password" class="field" type="password" required minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự"><p class="text-[11px] text-slate-500 mt-1.5">Ít nhất 8 ký tự, có 1 chữ in hoa và 1 ký tự đặc biệt.</p></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Xác nhận mật khẩu</label><input id="reg-confirm" class="field" type="password" required minlength="8" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></div>
+      <label class="flex gap-2 text-xs text-slate-500 leading-5"><input type="checkbox" required class="mt-1"> Tôi đồng ý với chính sách bảo mật và cơ chế xác minh giao dịch.</label>
+      <button class="btn btn-primary w-full py-3" type="submit">Tạo tài khoản ${icon('arrow-right')}</button>
+     </form>
+     <p class="text-center text-sm text-slate-500 mt-5">Đã có tài khoản? <button onclick="switchAuth('login')" class="font-bold text-indigo-600">Đăng nhập</button></p>
+    `}
+    <p class="text-[10px] text-slate-400 text-center mt-6 leading-4">Bản prototype học thuật: dữ liệu tài khoản được lưu trên trình duyệt hiện tại, chưa thay thế hệ thống xác thực máy chủ.</p>
+   </section>
+  </div>
+ </main>`;
+}
+
+function beginPasswordReset(e){
+ e.preventDefault();
+ const email=document.getElementById('forgot-email').value.trim().toLowerCase();
+ const user=state.users.find(u=>u.email.toLowerCase()===email);
+ if(!user){showAuthError('Không tìm thấy tài khoản với email này. Hãy kiểm tra lại địa chỉ email.');return;}
+ state.resetEmail=email;state.authMode='reset';render();
+ toast('Đã tìm thấy tài khoản demo. Bạn có thể tạo mật khẩu mới.');
+}
+function completePasswordReset(e){
+ e.preventDefault();
+ const pw=document.getElementById('reset-password').value;
+ const confirm=document.getElementById('reset-confirm').value;
+ if(!passwordValid(pw)){showAuthError('Mật khẩu cần ít nhất 8 ký tự, gồm chữ in hoa và ký tự đặc biệt.');return;}
+ if(pw!==confirm){showAuthError('Hai mật khẩu không khớp. Vui lòng nhập lại.');return;}
+ const user=state.users.find(u=>u.email.toLowerCase()===state.resetEmail.toLowerCase());
+ if(!user){state.authMode='forgot';render();showAuthError('Không tìm thấy tài khoản. Vui lòng thử lại.');return;}
+ user.password=pw;save();state.resetEmail='';state.authMode='login';render();
+ showAuthError('Mật khẩu đã được cập nhật trên bản demo. Hãy đăng nhập bằng mật khẩu mới.');
+}
+function login(e){
+ e.preventDefault();const email=document.getElementById('login-email').value.trim().toLowerCase(),pw=document.getElementById('login-password').value;
+ const user=state.users.find(u=>u.email===email);
+ if(!user){showAuthError('Email này chưa được đăng ký. Vui lòng kiểm tra hoặc tạo tài khoản mới.');return;}
+ if(user.password!==pw){showAuthError('Mật khẩu không chính xác. Vui lòng thử lại.');return;}
+ state.current=user;state.tab='overview';render();toast('Đăng nhập thành công.');
+}
+function register(e){
+ e.preventDefault();const name=document.getElementById('reg-name').value.trim(),email=document.getElementById('reg-email').value.trim().toLowerCase(),pw=document.getElementById('reg-password').value,confirm=document.getElementById('reg-confirm').value,shop=document.getElementById('reg-shop')?.value.trim()||'';
+ if(state.users.some(u=>u.email===email)){showAuthError('Email đã tồn tại trong hệ thống. Hãy đăng nhập hoặc sử dụng email khác.');return;}
+ if(!passwordValid(pw)){showAuthError('Mật khẩu chưa đạt yêu cầu: tối thiểu 8 ký tự, có chữ in hoa và ký tự đặc biệt.');return;}
+ if(pw!==confirm){showAuthError('Mật khẩu xác nhận không khớp.');return;}
+ const user={id:crypto.randomUUID(),name,email,password:pw,role:state.registerRole,shop};
+ state.users.push(user);state.current=user;state.tab='overview';save();render();toast('Tạo tài khoản thành công.');
+}
+function logout(){state.current=null;state.tab='overview';state.authMode='login';render();}
+function myOrders(){return state.orders.filter(o=>state.current.role==='seller'?o.sellerEmail===state.current.email:o.buyerEmail===state.current.email);}
+function status(s){return `<span class="pill status-${s}">${s==='Verified'?'Đã xác minh':s==='Pending'?'Đang đối chiếu':s==='Flagged'?'Cần kiểm tra':s==='Delivered'?'Đã giao':'Chưa cập nhật'}</span>`;}
+function nav(items){return items.map(([id,label,ic])=>`<button class="nav-btn ${state.tab===id?'active':''}" onclick="state.tab='${id}';render()">${icon(ic)}<span>${label}</span></button>`).join('');}
+function layout(role,content){
+ const seller=role==='seller',items=seller?[['overview','Tổng quan','layout-dashboard'],['orders','Đơn hàng của tôi','package'],['create','Tạo đơn hàng','plus-circle'],['verification','Trạng thái xác minh','shield-check'],['profile','Thông tin cửa hàng','store']]:[['overview','Tổng quan','layout-dashboard'],['orders','Đơn mua của tôi','shopping-bag'],['track','Theo dõi đơn hàng','truck'],['reviews','Đánh giá đã xác minh','badge-check'],['myreviews','Đánh giá của tôi','message-square'],['privacy','Quyền riêng tư','lock']];
+ return `<div class="${seller?'seller':'buyer'} min-h-screen">
+  <header class="h-16 bg-slate-950 text-white flex items-center justify-between px-4 sm:px-7 sticky top-0 z-30 shadow">
+   <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-indigo-500 flex items-center justify-center">${icon('shield-check','w-5 h-5')}</div><b class="tracking-tight">TrustLedger</b><span class="hidden sm:inline text-xs rounded-full px-2.5 py-1 ${seller?'bg-indigo-500/20 text-indigo-200':'bg-emerald-500/20 text-emerald-200'}">${seller?'SELLER WORKSPACE':'BUYER WORKSPACE'}</span></div>
+   <div class="flex items-center gap-3"><div class="hidden sm:block text-right"><p class="text-xs font-bold">${esc(state.current.name)}</p><p class="text-[10px] text-slate-400">${esc(state.current.email)}</p></div><button class="btn bg-slate-800 text-slate-200 py-2" onclick="logout()">${icon('log-out')}<span class="hidden sm:inline">Đăng xuất</span></button></div>
+  </header>
+  <div class="workspace max-w-[1500px] mx-auto flex min-h-[calc(100vh-64px)]">
+   <aside class="sidebar w-64 shrink-0 bg-white border-r border-slate-200 p-4"><div class="px-3 py-3 mb-3"><p class="text-[10px] uppercase tracking-widest font-extrabold ${seller?'text-indigo-600':'text-emerald-600'}">${seller?'Khu vực người bán':'Khu vực người mua'}</p><p class="font-bold text-sm mt-1">${seller?esc(state.current.shop||state.current.name):esc(state.current.name)}</p></div><nav class="space-y-1">${nav(items)}</nav><div class="mt-8 p-3 rounded-xl bg-slate-50 text-[11px] leading-5 text-slate-500">${icon('shield-check','inline w-4 h-4 mr-1 text-emerald-600')} Dữ liệu chỉ hiển thị theo quyền của tài khoản đang đăng nhập.</div></aside>
+   <main class="main-content flex-1 min-w-0 p-5 sm:p-8">${content}</main>
+  </div>
+ </div>`;
+}
+function pageTitle(title,desc,action=''){return `<div class="flex flex-wrap items-start justify-between gap-3 mb-6"><div><h1 class="text-2xl font-extrabold text-slate-900">${title}</h1><p class="text-sm text-slate-500 mt-1">${desc}</p></div>${action}</div>`;}
+function metric(label,value,sub,ic,color='indigo'){return `<div class="panel p-5"><div class="flex justify-between items-center"><span class="text-xs font-semibold text-slate-500">${label}</span><span class="w-9 h-9 rounded-xl bg-${color}-50 text-${color}-600 flex items-center justify-center">${icon(ic)}</span></div><p class="text-3xl font-extrabold mt-3">${value}</p><p class="text-xs text-slate-500 mt-1">${sub}</p></div>`;}
+function orderTable(rows,seller){
+ if(!rows.length)return `<div class="panel p-10 text-center"><div class="text-slate-300 mb-3">${icon('package-open','w-10 h-10 mx-auto')}</div><p class="font-bold text-slate-700">Chưa có đơn hàng</p><p class="text-sm text-slate-500 mt-1">${seller?'Tạo đơn đầu tiên để gửi yêu cầu xác minh.':'Các đơn hàng gắn với email tài khoản sẽ xuất hiện tại đây.'}</p></div>`;
+ return `<div class="panel overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-4">Mã đơn</th><th class="p-4">Sản phẩm</th><th class="p-4">Ngày tạo</th>${seller?'<th class="p-4">Người mua</th>':'<th class="p-4">Người bán</th>'}<th class="p-4">Trạng thái</th><th class="p-4">Thao tác</th></tr></thead><tbody class="divide-y divide-slate-100">${rows.map(o=>`<tr><td class="p-4 font-mono text-xs font-bold">${esc(o.id)}</td><td class="p-4 font-semibold">${esc(o.product)}</td><td class="p-4 text-slate-500">${esc(o.date)}</td><td class="p-4 text-slate-500">${esc(seller?o.buyerEmail:o.shopName)}</td><td class="p-4">${status(o.status)}</td><td class="p-4"><button class="text-indigo-600 text-xs font-bold" onclick="state.selectedOrder='${o.id}';state.tab='${seller?'verification':'track'}';render()">Chi tiết →</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function statusSummary(rows, title='Tình trạng đơn hàng'){
+ const total=rows.length, verified=rows.filter(o=>o.status==='Verified').length,
+       pending=rows.filter(o=>o.status==='Pending').length, flagged=rows.filter(o=>o.status==='Flagged').length;
+ const pct=n=>total?Math.round(n/total*100):0;
+ return `<section class="panel p-5 mb-5">
+  <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-bold">${title}</h2><span class="text-xs text-slate-500">${total} đơn hàng</span></div>
+  <div class="grid sm:grid-cols-3 gap-3 mt-4">
+   <div class="rounded-xl bg-emerald-50 p-3"><p class="text-xs text-emerald-700">Verified · Đã xác minh</p><b class="text-2xl text-emerald-800">${verified}</b><p class="text-[11px] text-emerald-700">${pct(verified)}% tổng đơn</p></div>
+   <div class="rounded-xl bg-amber-50 p-3"><p class="text-xs text-amber-700">Pending · Đang đối chiếu</p><b class="text-2xl text-amber-800">${pending}</b><p class="text-[11px] text-amber-700">${pct(pending)}% tổng đơn</p></div>
+   <div class="rounded-xl bg-rose-50 p-3"><p class="text-xs text-rose-700">Flagged · Cần kiểm tra</p><b class="text-2xl text-rose-800">${flagged}</b><p class="text-[11px] text-rose-700">${pct(flagged)}% tổng đơn</p></div>
+  </div>
+  <div class="h-3 rounded-full overflow-hidden flex bg-slate-100 mt-4"><div class="bg-emerald-500" style="width:${pct(verified)}%"></div><div class="bg-amber-400" style="width:${pct(pending)}%"></div><div class="bg-rose-500" style="width:${pct(flagged)}%"></div></div>
+ </section>`;
+}
+
+function sellerPage(){
+ const rows=myOrders(),verified=rows.filter(o=>o.status==='Verified').length,pending=rows.filter(o=>o.status==='Pending').length,flagged=rows.filter(o=>o.status==='Flagged').length;
+ let c='';
+ if(state.tab==='overview'){
+  const pct=n=>rows.length?Math.round(n/rows.length*100):0;
+  const integrity=rows.length?100:0;
+  const managementRows=rows.slice(0,6);
+  c=pageTitle('Tổng quan cửa hàng','Theo dõi hoạt động đơn hàng, kết quả đối chiếu và tính toàn vẹn dữ liệu.')
+   +`<div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div><span class="inline-flex items-center gap-2 rounded-full bg-indigo-50 text-indigo-700 px-3 py-1.5 text-xs font-bold">${icon('shield-check','w-4 h-4')} TrustLedger Governance Snapshot</span><p class="text-xs text-slate-500 mt-2">Bảng theo dõi tổng hợp từ các giao dịch thuộc cửa hàng</p></div><div class="panel px-4 py-3 flex items-center gap-2 text-xs">${icon('database','w-4 h-4 text-emerald-600')} <span>Ledger Integrity: <b class="text-emerald-600">${integrity}% Valid</b></span></div></div>
+   <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+    <div class="panel p-5"><span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Tổng số giao dịch</span><div class="flex items-end justify-between mt-2"><b class="text-3xl">${rows.length}</b><span class="text-[11px] rounded-full bg-indigo-50 text-indigo-700 px-2 py-1">${rows.length? '100% Indexed':'Chưa có dữ liệu'}</span></div></div>
+    <div class="panel p-5"><span class="text-[11px] font-bold uppercase tracking-wide text-emerald-600">Đã xác minh khớp</span><div class="flex items-end justify-between mt-2"><b class="text-3xl">${verified}</b><span class="text-[11px] rounded-full bg-emerald-50 text-emerald-700 px-2 py-1">${pct(verified)}% Match</span></div></div>
+    <div class="panel p-5"><span class="text-[11px] font-bold uppercase tracking-wide text-amber-600">Chờ đối chiếu</span><div class="flex items-end justify-between mt-2"><b class="text-3xl">${pending}</b><span class="text-xs font-semibold text-amber-700">Đang xử lý →</span></div></div>
+    <div class="panel p-5 border-rose-200"><span class="text-[11px] font-bold uppercase tracking-wide text-rose-600">Bất thường (Flagged)</span><div class="flex items-end justify-between mt-2"><b class="text-3xl text-rose-600">${flagged}</b><span class="text-xs font-semibold text-rose-700">Cần kiểm tra →</span></div></div>
+   </div>
+   <section class="panel p-5 mb-5"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-bold">Tình trạng xác minh hệ thống</h2><span class="text-xs text-slate-500">${rows.length} giao dịch được ghi nhận</span></div>
+    <div class="h-3 rounded-full overflow-hidden flex bg-slate-100 mt-4"><div class="bg-emerald-500" style="width:${pct(verified)}%"></div><div class="bg-amber-400" style="width:${pct(pending)}%"></div><div class="bg-rose-500" style="width:${pct(flagged)}%"></div></div>
+    <div class="grid sm:grid-cols-3 gap-3 mt-4 text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span><span class="text-slate-600">Verified (Khớp dữ liệu)</span><b class="ml-auto">${verified}</b></div><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span><span class="text-slate-600">Pending (Chờ đối chiếu)</span><b class="ml-auto">${pending}</b></div><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span><span class="text-slate-600">Flagged (Bất thường)</span><b class="ml-auto">${flagged}</b></div></div>
+   </section>
+   <section class="panel overflow-hidden mb-5"><div class="p-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100"><div><h2 class="font-bold">Order Management</h2><p class="text-xs text-slate-500 mt-1">Danh sách đơn hàng và trạng thái đối chiếu thời gian thực</p></div><button class="text-xs font-bold text-indigo-600" onclick="state.tab='orders';render()">Xem tất cả →</button></div>
+    <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-4">Order ID</th><th class="p-4">Product</th><th class="p-4">Date</th><th class="p-4">Status</th><th class="p-4 text-right">Audit</th></tr></thead><tbody class="divide-y divide-slate-100">${managementRows.length?managementRows.map(o=>`<tr><td class="p-4 font-mono text-xs font-bold">${esc(o.id)}</td><td class="p-4 font-semibold">${esc(o.product)}</td><td class="p-4 text-slate-500">${esc(o.date)}</td><td class="p-4">${status(o.status)}</td><td class="p-4 text-right"><button class="text-xs font-bold text-indigo-600" onclick="state.selectedOrder='${esc(o.id)}';state.tab='verification';render()">Chi tiết</button></td></tr>`).join(''):`<tr><td colspan="5" class="p-8 text-center text-sm text-slate-500">Chưa có giao dịch để hiển thị.</td></tr>`}</tbody></table></div>
+   </section>
+   <div class="panel p-4 text-xs text-slate-500 leading-5"><b class="text-slate-700">Lưu ý nghiệp vụ:</b> Đây là bảng tổng hợp trạng thái dành cho người bán. Seller chỉ khai báo thông tin đơn và chứng từ; kết quả Verified/Pending/Flagged được hình thành từ quy trình đối chiếu độc lập của TrustLedger.</div>`;
+ }
+ else if(state.tab==='orders')c=pageTitle('Đơn hàng của tôi','Chỉ hiển thị các đơn do tài khoản cửa hàng này tạo.')+orderTable(rows,true);
+ else if(state.tab==='create')c=pageTitle('Tạo đơn hàng mới','Khai báo giao dịch và thông tin vận chuyển để gửi đối chiếu.')+`<form onsubmit="createOrder(event)" class="panel p-5 sm:p-7 max-w-3xl space-y-5"><div class="grid sm:grid-cols-2 gap-4"><div><label class="text-xs font-bold">Tên sản phẩm *</label><input id="o-product" class="field mt-1.5" required placeholder="Ví dụ: Áo thun cotton"></div><div><label class="text-xs font-bold">Danh mục *</label><select id="o-category" class="field mt-1.5"><option>Thời trang</option><option>Điện tử</option><option>Gia dụng</option><option>Làm đẹp</option><option>Khác</option></select></div><div><label class="text-xs font-bold">Email người mua *</label><input id="o-buyer" class="field mt-1.5" type="email" required placeholder="email người mua đã đăng ký"></div><div><label class="text-xs font-bold">Giá trị giao dịch (VNĐ) *</label><input id="o-amount" class="field mt-1.5" type="number" min="0" required placeholder="450000"></div><div><label class="text-xs font-bold">Đơn vị vận chuyển *</label><select id="o-carrier" class="field mt-1.5"><option>GHN</option><option>GHTK</option><option>Viettel Post</option><option>VNPost</option><option>Khác</option></select></div><div><label class="text-xs font-bold">Mã vận đơn *</label><input id="o-tracking" class="field mt-1.5" required placeholder="Nhập mã vận đơn"></div><div class="sm:col-span-2"><label class="text-xs font-bold">Chứng từ giao dịch</label><input id="o-receipt" class="field mt-1.5" type="file" accept=".pdf,.png,.jpg,.jpeg"><p class="text-[11px] text-slate-400 mt-1">Prototype chỉ lưu tên tệp, chưa tải tệp lên máy chủ.</p></div></div><div class="bg-indigo-50 rounded-xl p-4 text-xs text-indigo-800 leading-5">Sau khi gửi, đơn chuyển sang trạng thái <b>Đang đối chiếu</b>. TrustLedger sẽ so sánh dữ liệu khai báo với nguồn vận chuyển độc lập trước khi cấp nhãn xác minh.</div><div class="flex justify-end"><button class="btn btn-primary" type="submit">Gửi yêu cầu xác minh ${icon('arrow-right')}</button></div></form>`;
+ else if(state.tab==='verification'){const o=rows.find(x=>x.id===state.selectedOrder)||rows[0];c=pageTitle('Trạng thái xác minh','Theo dõi kết quả đối chiếu và lý do cần kiểm tra.')+(o?`<div class="panel p-5"><div class="flex flex-wrap justify-between gap-3"><div><p class="font-mono text-xs text-slate-500">${o.id}</p><h2 class="text-xl font-bold mt-1">${esc(o.product)}</h2></div>${status(o.status)}</div><div class="grid sm:grid-cols-2 gap-4 mt-5 text-sm"><div class="bg-slate-50 p-4 rounded-xl"><p class="text-xs text-slate-500">Thông tin người bán khai báo</p><p class="mt-2">Mã vận đơn: <b>${esc(o.tracking)}</b></p><p>Đơn vị vận chuyển: <b>${esc(o.carrier)}</b></p><p>Trạng thái vận chuyển: <b>${esc(o.carrierStatus||"Đang cập nhật")}</b></p><p>Giá trị: <b>${Number(o.amount).toLocaleString('vi-VN')}đ</b></p></div><div class="bg-slate-50 p-4 rounded-xl"><p class="text-xs text-slate-500">Kết quả xử lý</p><p class="mt-2">${esc(o.note||'Đang chờ dữ liệu đối chiếu độc lập từ đơn vị vận chuyển.')}</p><p class="text-xs text-slate-500 mt-3">Proof Hash: <b class="font-mono">${esc(o.hash||'Đang tạo')}</b></p></div></div><div class="mt-5"><h3 class="font-bold text-sm mb-3">Đối chiếu dữ liệu minh họa</h3><div class="overflow-x-auto border rounded-xl"><table class="w-full text-xs text-left"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-3">Trường</th><th class="p-3">Seller Record</th><th class="p-3">Carrier Record</th></tr></thead><tbody class="divide-y"><tr><td class="p-3">COD</td><td class="p-3">${esc(o.sellerData?.amount||Number(o.amount).toLocaleString('vi-VN')+'đ')}</td><td class="p-3">${esc(o.carrierData?.codAmount||'Chưa có dữ liệu')}</td></tr><tr><td class="p-3">Khối lượng</td><td class="p-3">${esc(o.sellerData?.weight||'Chưa có')}</td><td class="p-3">${esc(o.carrierData?.weight||'Chưa có')}</td></tr><tr><td class="p-3">Địa điểm</td><td class="p-3">${esc(o.sellerData?.destination||'Đã ẩn')}</td><td class="p-3">${esc(o.carrierData?.destination||'Đã ẩn')}</td></tr></tbody></table></div></div><p class="text-xs text-slate-400 mt-4">Người bán không có quyền tự thay đổi kết quả xác minh. Carrier Record là dữ liệu mô phỏng độc lập trong prototype.</p></div>`:'<div class="panel p-8 text-sm text-slate-500">Chưa có đơn để hiển thị.</div>');}
+ else c=pageTitle('Thông tin cửa hàng','Thông tin hồ sơ tài khoản người bán.')+`<div class="panel p-5 max-w-xl space-y-3 text-sm"><p><span class="text-slate-500">Tên cửa hàng:</span> <b>${esc(state.current.shop||'Chưa cập nhật')}</b></p><p><span class="text-slate-500">Chủ tài khoản:</span> <b>${esc(state.current.name)}</b></p><p><span class="text-slate-500">Email:</span> <b>${esc(state.current.email)}</b></p><p class="text-xs text-slate-500 pt-3 border-t">Thông tin cửa hàng chỉ được sử dụng để quản lý giao dịch và không tự động hiển thị trong đánh giá công khai.</p></div>`;
+ return layout('seller',c);
+}
+function createOrder(e){
+ e.preventDefault();const buyer=document.getElementById('o-buyer').value.trim().toLowerCase();
+ if(!state.users.some(u=>u.email===buyer&&u.role==='buyer')){toast('Email người mua chưa có tài khoản TrustLedger.');return;}
+ const id='TL-'+Date.now().toString().slice(-8),file=document.getElementById('o-receipt').files[0];
+ state.orders.unshift({id,product:document.getElementById('o-product').value.trim(),category:document.getElementById('o-category').value,buyerEmail:buyer,sellerEmail:state.current.email,shopName:state.current.shop||state.current.name,amount:document.getElementById('o-amount').value,carrier:document.getElementById('o-carrier').value,tracking:document.getElementById('o-tracking').value.trim(),receipt:file?.name||'',date:new Date().toLocaleDateString('vi-VN'),status:'Pending',note:'Đã tiếp nhận thông tin. Đang chờ đối chiếu với dữ liệu vận chuyển độc lập.',review:null});
+ save();state.tab='orders';render();toast('Đã tạo đơn và gửi yêu cầu đối chiếu.');
+}
+function buyerPage(){
+ const rows=myOrders(),selected=rows.find(o=>o.id===state.selectedOrder)||rows[0];let c='';
+ if(state.tab==='overview'){
+  const verified=rows.filter(o=>o.status==='Verified').length;
+  const pending=rows.filter(o=>o.status==='Pending').length;
+  const flagged=rows.filter(o=>o.status==='Flagged').length;
+  const reviewable=rows.filter(o=>o.status==='Verified'&&!o.review).length;
+  c=pageTitle('Tổng quan người mua','Theo dõi đơn hàng, tiến trình xác minh và các đánh giá đủ điều kiện.')
+   +`<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+    ${metric('Tổng số đơn hàng',rows.length,'Đơn được liên kết với tài khoản','shopping-bag','indigo')}
+    ${metric('Đã xác minh',verified,'Giao dịch đã đối chiếu khớp','shield-check','emerald')}
+    ${metric('Đang đối chiếu',pending,'Đang chờ kết quả xác minh','clock','amber')}
+    ${metric('Cần kiểm tra',flagged,'Có thông tin cần rà soát','alert-triangle','rose')}
+   </div>`
+   +statusSummary(rows,'Tình trạng xác minh đơn mua')
+   +`<section class="panel overflow-hidden mb-5"><div class="p-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100"><div><h2 class="font-bold">Đơn hàng gần đây</h2><p class="text-xs text-slate-500 mt-1">Trạng thái giao dịch và xác minh của bạn</p></div><button class="text-xs font-bold text-emerald-700" onclick="state.tab='orders';render()">Xem tất cả →</button></div>${orderTable(rows,false)}</section>
+    <section class="panel p-5"><h2 class="font-bold">Hoạt động cần chú ý</h2><div class="grid sm:grid-cols-2 gap-3 mt-3"><div class="rounded-xl bg-amber-50 p-4"><p class="text-xs text-amber-700">Đơn đang chờ đối chiếu</p><b class="text-2xl text-amber-800">${pending}</b><p class="text-xs text-amber-700 mt-1">Bạn có thể theo dõi tiến trình trong mục Theo dõi đơn hàng.</p></div><div class="rounded-xl bg-emerald-50 p-4"><p class="text-xs text-emerald-700">Đơn đủ điều kiện đánh giá</p><b class="text-2xl text-emerald-800">${reviewable}</b><p class="text-xs text-emerald-700 mt-1">Chỉ đơn Verified chưa có đánh giá mới đủ điều kiện.</p></div></div></section>`;
+ }
+ else if(state.tab==='orders')c=pageTitle('Đơn mua của tôi','Các đơn hàng được liên kết với email tài khoản của bạn.')+statusSummary(rows,'Tình trạng đơn mua')+orderTable(rows,false);
+ else if(state.tab==='track')c=pageTitle('Theo dõi đơn hàng','Xem trạng thái xử lý và xác minh của giao dịch.')+statusSummary(rows,'Tổng quan trạng thái các đơn')+(selected?`<div class="panel p-5 max-w-3xl"><div class="flex justify-between gap-3"><div><p class="font-mono text-xs text-slate-400">${selected.id}</p><h2 class="font-bold text-xl mt-1">${esc(selected.product)}</h2><p class="text-xs text-slate-500 mt-1">Người bán: ${esc(selected.shopName)}</p></div>${status(selected.status)}</div><div class="grid sm:grid-cols-2 gap-3 mt-5"><div class="bg-slate-50 rounded-xl p-4"><p class="text-xs text-slate-500">Đơn vị vận chuyển</p><b class="text-sm">${esc(selected.carrier)}</b></div><div class="bg-slate-50 rounded-xl p-4"><p class="text-xs text-slate-500">Mã vận đơn</p><b class="font-mono text-sm">${esc(selected.tracking)}</b></div></div><div class="mt-6 space-y-4 border-l-2 border-slate-200 ml-2 pl-5"><div><b class="text-sm">Đơn hàng được tạo</b><p class="text-xs text-slate-500">${esc(selected.date)}</p></div><div><b class="text-sm">Đã gửi yêu cầu xác minh</b><p class="text-xs text-slate-500">Thông tin đang được đối chiếu độc lập.</p></div><div><b class="text-sm">${selected.status==='Verified'?'Giao dịch đã được xác minh':selected.status==='Flagged'?'Đơn cần kiểm tra thêm':'Chờ kết quả xác minh'}</b><p class="text-xs text-slate-500">${esc(selected.note||'')}</p></div></div></div>`:'<div class="panel p-8 text-sm text-slate-500">Chưa có đơn hàng gắn với tài khoản này.</div>');
+ else if(state.tab==='reviews'){const reviews=state.orders.filter(o=>o.status==='Verified'&&o.review);c=pageTitle('Đánh giá đã xác minh','Chỉ hiển thị đánh giá gắn với giao dịch đã được xác minh.')+`<div class="flex items-center gap-2 mb-4"><span class="text-xs text-slate-500">Chế độ hiển thị nghiên cứu:</span>${['A','B','C'].map(m=>`<button class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.display===m?'bg-slate-900 text-white':'bg-white border'}" onclick="state.display='${m}';render()">Display ${m}</button>`).join('')}</div>${reviews.length?reviews.map(o=>`<div class="panel p-5 mb-3"><div class="flex justify-between gap-3"><b>${esc(o.product)}</b>${state.display==='A'?'':status('Verified')}</div><p class="text-amber-500 mt-2">★★★★★</p><p class="text-sm mt-2">${esc(o.review)}</p>${state.display==='C'?`<p class="text-xs text-slate-500 mt-3 border-t pt-3">Danh mục: ${esc(o.category)} · Trạng thái: Đã giao</p>`:''}</div>`).join(''):'<div class="panel p-8 text-sm text-slate-500">Chưa có đánh giá xác minh để hiển thị.</div>'}`;}
+ else if(state.tab==='myreviews'){const eligible=rows.filter(o=>o.status==='Verified'&&!o.review);c=pageTitle('Đánh giá của tôi','Bạn chỉ có thể gửi đánh giá cho đơn hàng đã được xác minh.')+`<div class="panel p-5 mb-4"><h2 class="font-bold mb-3">Đơn đủ điều kiện đánh giá</h2>${eligible.length?eligible.map(o=>`<div class="border-t py-3 flex flex-wrap items-center justify-between gap-3"><div><b class="text-sm">${esc(o.product)}</b><p class="text-xs text-slate-500">${o.id}</p></div><button class="btn btn-green" onclick="reviewOrder('${o.id}')">Viết đánh giá</button></div>`).join(''):'<p class="text-sm text-slate-500">Chưa có đơn đủ điều kiện. Đơn phải được xác minh trước khi đánh giá.</p>'}</div><div class="panel p-5"><h2 class="font-bold mb-3">Đánh giá đã gửi</h2>${rows.filter(o=>o.review).map(o=>`<p class="text-sm border-t py-3"><b>${esc(o.product)}</b> — ${esc(o.review)}</p>`).join('')||'<p class="text-sm text-slate-500">Bạn chưa gửi đánh giá nào.</p>'}</div>`;}
+ else c=pageTitle('Quyền riêng tư','Kiểm soát thông tin cá nhân được sử dụng trong đánh giá công khai.')+`<div class="panel p-5 max-w-2xl space-y-4"><div><b class="text-sm">Ẩn danh tính người mua</b><p class="text-xs text-slate-500 mt-1">Tên và email không hiển thị trong đánh giá công khai.</p></div><div class="border-t pt-4"><b class="text-sm">Không công khai thông tin nhạy cảm</b><p class="text-xs text-slate-500 mt-1">Địa chỉ, số điện thoại, chứng từ gốc và thông tin thanh toán riêng tư không được đưa vào trang đánh giá.</p></div><div class="border-t pt-4"><b class="text-sm">Chia sẻ có chọn lọc</b><p class="text-xs text-slate-500 mt-1">Chỉ những thông tin không nhạy cảm như danh mục và trạng thái giao hàng mới có thể xuất hiện ở chế độ Display C.</p></div></div>`;
+ return layout('buyer',c);
+}
+function reviewOrder(id){const o=state.orders.find(x=>x.id===id);if(!o)return;const value=prompt('Nhập nội dung đánh giá:');if(!value||!value.trim())return;o.review=value.trim();save();render();toast('Đã gửi đánh giá gắn với đơn đã xác minh.');}
 function render(){
- document.getElementById("roleSelect").value=role;document.getElementById("avatar").textContent=role[0].toUpperCase();
- document.getElementById("navigation").innerHTML=menus[role].map(m=>`<a class="nav ${page===m[0]?'active':''}" onclick="go('${m[0]}')"><span class="ico">${m[1]}</span>${m[2]}</a>`).join("");
- let views={overview,create:createPage,orders:ordersPage,verification:()=>header("Verification status","Theo dõi kết quả xác minh của các đơn hàng.")+`<div class="card">${table()}</div>`,queue:queuePage,compare:comparePage,anomalies:anomaliesPage,logs:logsPage,track:trackPage,reviews:reviewsPage,privacy:privacyPage};
- document.getElementById("main").innerHTML=(views[page]||overview)()+`<div class="footer-note">TrustFlow prototype · Dữ liệu minh họa · Không đại diện cho xác minh giao dịch thực tế.</div>`;
+ const root=document.getElementById('root');
+ if(!state.current){root.innerHTML=renderAuth();lucide.createIcons();return;}
+ root.innerHTML=state.current.role==='seller'?sellerPage():buyerPage();lucide.createIcons();
 }
-document.getElementById("roleSelect").addEventListener("change",e=>{role=e.target.value;page="overview";render()});
-document.addEventListener("submit",e=>{if(e.target.id==="orderForm"){e.preventDefault();let f=new FormData(e.target);let id=f.get("id");if(orders.some(o=>o.id===id)){toast("Order ID đã tồn tại. Vui lòng sử dụng mã khác.");return}let date=f.get("date")?new Date(f.get("date")+"T00:00:00").toLocaleDateString("vi-VN"):"28/12/2026";orders.unshift({id,product:f.get("product"),category:f.get("category"),date,tracking:f.get("tracking"),sellerStatus:f.get("status"),carrierStatus:"Awaiting carrier record",shipDate:"Chưa có",status:"Pending",amount:f.get("amount")||"—"});toast("Đã tạo đơn hàng demo và đưa vào hàng chờ xác minh.");go("orders")}});
-render();
+// Dữ liệu minh họa bổ sung: nhật ký kiểm tra được giữ trong phiên demo.
+load();render();
 </script>
 </body>
-</html>'''
-path = Path("/mnt/data/trustflow_prototype.html")
-path.write_text(html, encoding="utf-8")
-print(f"Created: {path} ({path.stat().st_size:,} bytes)")
+</html>
